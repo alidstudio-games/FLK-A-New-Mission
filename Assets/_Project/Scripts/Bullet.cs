@@ -7,6 +7,7 @@ public class Bullet : MonoBehaviour
     private Rigidbody rb;
 
     [SerializeField] private float speed = 50f;
+    [SerializeField] private float damage = 25f;
 
     void Awake()
     {
@@ -15,7 +16,7 @@ public class Bullet : MonoBehaviour
 
     void OnEnable()
     {
-        rb.linearVelocity = transform.forward * speed; 
+        rb.linearVelocity = transform.forward * speed;
         StartCoroutine(MakeBulletInactive());
     }
 
@@ -27,11 +28,16 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log($"Hit: {other.gameObject.name}");
+
         if (!other.CompareTag("Player"))
         {
-            Deactive();
+            if (other.TryGetComponent(out IDamageable damageable))
+            {
+                damageable.TakeDamage(damage);
+            }
 
-            Debug.Log($"{gameObject.name} collided with: {other.gameObject.name}");
+            Deactive();
         }
     }
 
