@@ -4,13 +4,16 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private Weapon currentWeapon;
     [SerializeField] private Camera aimCamera;
 
     private CharacterController controller;
     private InputSystem_Actions inputActions;
+
     private InputAction moveAction;
     private InputAction aimPositionAction;
     private InputAction jumpAction;
+    private InputAction fireAction;
 
     [SerializeField] private float movingSpeed = 5f;
     [SerializeField] private float rotationSpeed = 50f;
@@ -33,10 +36,12 @@ public class PlayerMovement : MonoBehaviour
         moveAction = inputActions.Player.Move;
         aimPositionAction = inputActions.Player.AimPosition;
         jumpAction = inputActions.Player.Jump;
+        fireAction = inputActions.Player.Fire;
 
         moveAction.Enable();
         aimPositionAction.Enable();
         jumpAction.Enable();
+        fireAction.Enable();
     }
 
     private void Update()
@@ -44,6 +49,7 @@ public class PlayerMovement : MonoBehaviour
         ManagePlayerJump();
         ManagePlayerMovement();
         ManagePlayerRotation();
+        ManageFireInput();
     }
 
     private void OnDisable()
@@ -51,6 +57,7 @@ public class PlayerMovement : MonoBehaviour
         moveAction.Disable();
         aimPositionAction.Disable();
         jumpAction.Disable();
+        fireAction.Disable();
 
         currentPlanarVelocity = Vector3.zero;
     }
@@ -109,6 +116,14 @@ public class PlayerMovement : MonoBehaviour
         if (controller.isGrounded && jumpAction.WasPressedThisFrame())
         {
             verticalVelocity = jumpSpeed;
+        }
+    }
+
+    private void ManageFireInput()
+    {
+        if (fireAction.IsPressed() && currentWeapon != null)
+        {
+            currentWeapon.Shoot();
         }
     }
 }
