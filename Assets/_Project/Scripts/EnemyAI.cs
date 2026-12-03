@@ -8,13 +8,19 @@ public class EnemyAI : MonoBehaviour
     private Transform player;
 
     [SerializeField] private float detectionRange = 20f;
+    [SerializeField] private float attackRange = 8f;
     [SerializeField] private float rotationSpeed = 90f;
     private float distanceToPlayer;
+
+    [SerializeField] private Weapon currentWeapon;
+    private float angleToPlayer;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
+
+        agent.updateRotation = false; // Disable automatic rotation by NavMeshAgent
     }
 
     // Update is called once per frame
@@ -24,16 +30,25 @@ public class EnemyAI : MonoBehaviour
 
         distanceToPlayer = Vector3.Distance(transform.position, player.position);
 
-        ManageEnemyAIMovement();
         ManageEnemyAIRotation();
+        ManageEnemyAIMovement();
     }
 
     private void ManageEnemyAIMovement()
     {
-        if (distanceToPlayer <= detectionRange)
+        if (distanceToPlayer <= detectionRange && distanceToPlayer > attackRange)
         {
             agent.SetDestination(player.position);
             agent.isStopped = false;
+        }
+        else if (distanceToPlayer <= attackRange)
+        {
+            agent.isStopped = true;
+
+            if (currentWeapon != null && angleToPlayer <= 10) // Only shoot if player is within firing angle
+            {
+                currentWeapon.Shoot();
+            }
         }
         else
         {
@@ -45,14 +60,15 @@ public class EnemyAI : MonoBehaviour
     {
         if(distanceToPlayer > detectionRange) return;
 
-        Vector3 direction = (player.position - transform.position).normalized;
+        Vector3 direction = player.position - transform.position;
 
-        if (direction.sqrMagnitude < 0.001f)
-        {
-            return;
-        }
+        direction.y = 0f;
 
-        direction.y = 0f; // Keep the rotation on the horizontal plane
+        angleToPlayer = Vector3.Angle(transform.forward, direction);
+
+        if (direction.sqrMagnitude < 0.001f) return;
+
+        direction.Normalize();
 
         Quaternion playerRotation = Quaternion.LookRotation(direction);
         float degreesDelta = rotationSpeed * Time.deltaTime; // Adjust rotation speed as needed

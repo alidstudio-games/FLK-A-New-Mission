@@ -32,13 +32,26 @@ public class BulletPool : MonoBehaviour
         }
     }
 
-    public GameObject GetBullet(Vector3 position, Quaternion rotation)
+    public GameObject GetBullet(Vector3 position, Quaternion rotation, TeamType teamType, float damage)
     {
         GameObject bullet = bulletPool.Dequeue();
         bullet.transform.SetPositionAndRotation(position, rotation);
+
+        Bullet bulletScript = bullet.GetComponent<Bullet>();    
+
+        if (bulletScript != null)
+        {
+            bulletScript.Initialize(teamType, damage);
+        }
+
         bullet.SetActive(true);
-        bulletPool.Enqueue(bullet);
 
         return bullet;
+    }
+
+    public void ReturnBullet(GameObject bullet)
+    {
+        bullet.SetActive(false);
+        bulletPool.Enqueue(bullet);
     }
 }

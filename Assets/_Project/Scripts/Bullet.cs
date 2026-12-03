@@ -9,6 +9,8 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float speed = 50f;
     [SerializeField] private float damage = 25f;
 
+    private TeamType teamType;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -30,15 +32,30 @@ public class Bullet : MonoBehaviour
     {
         Debug.Log($"Hit: {other.gameObject.name}");
 
-        if (!other.CompareTag("Player"))
+        bool teamMemberExists = other.TryGetComponent<TeamMember>(out TeamMember teamMember);
+        IDamageable damageable = other.GetComponent<IDamageable>();
+        bool damageableExists = damageable != null;
+
+        if (teamMemberExists && damageableExists)
         {
-            if (other.TryGetComponent(out IDamageable damageable))
+            if (teamMember.Team != teamType)
             {
                 damageable.TakeDamage(damage);
             }
-
-            Deactive();
+            else
+            {
+                Debug.Log($"Bullet hit a teammate: {other.gameObject.name}");
+            }
         }
+        else
+        {
+            if (damageableExists)
+            {
+                damageable.TakeDamage(damage);
+            }
+        }
+
+        Deactive();
     }
 
     private IEnumerator MakeBulletInactive()
@@ -53,6 +70,12 @@ public class Bullet : MonoBehaviour
 
     private void Deactive()
     {
-        gameObject.SetActive(false);
+        BulletPool.Instance.ReturnBullet(gameObject);
+    }
+
+    public void Initialize(TeamType team, float damage)
+    {
+        this.teamType = team;
+        this.damage = damage;
     }
 }

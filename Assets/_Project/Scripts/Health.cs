@@ -15,9 +15,7 @@ public class Health : MonoBehaviour, IDamageable
         currentHealth -= damageAmount;
 
         if (currentHealth <= 0f)
-        {
             Die();
-        }
     }
 
     private void Die()

@@ -6,6 +6,9 @@ public class Weapon : MonoBehaviour
     [SerializeField] private float fireRate = 0.15f;
     private float nextFireTime;
 
+    [SerializeField] private TeamType teamType;
+    [SerializeField] private float damage;
+
     public void Shoot()
     {
         if (Time.time >= nextFireTime)
@@ -14,7 +17,7 @@ public class Weapon : MonoBehaviour
 
             if (BulletPool.Instance != null && firePoint != null)
             {
-                BulletPool.Instance.GetBullet(firePoint.position, firePoint.rotation);
+                BulletPool.Instance.GetBullet(firePoint.position, firePoint.rotation, teamType, damage);
             }
         }
     }
