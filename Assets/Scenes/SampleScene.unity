@@ -1546,6 +1546,8 @@ GameObject:
   - component: {fileID: 214640551}
   - component: {fileID: 214640550}
   - component: {fileID: 214640549}
+  - component: {fileID: 214640554}
+  - component: {fileID: 214640553}
   m_Layer: 0
   m_Name: BombBox (1)
   m_TagString: Untagged
@@ -1648,6 +1650,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 36809637}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &214640553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214640548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d5257c2deb58f4586e823ee7485409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombBox
+--- !u!114 &214640554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 214640548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a54442f2f7648244a94f2136e7fee4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &234338603
 GameObject:
   m_ObjectHideFlags: 0
@@ -5471,6 +5498,8 @@ GameObject:
   - component: {fileID: 832433596}
   - component: {fileID: 832433595}
   - component: {fileID: 832433594}
+  - component: {fileID: 832433599}
+  - component: {fileID: 832433598}
   m_Layer: 0
   m_Name: BombBox (2)
   m_TagString: Untagged
@@ -5573,6 +5602,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 36809637}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &832433598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832433593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d5257c2deb58f4586e823ee7485409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombBox
+--- !u!114 &832433599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 832433593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a54442f2f7648244a94f2136e7fee4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -8560,6 +8614,8 @@ GameObject:
   - component: {fileID: 1407910318}
   - component: {fileID: 1407910317}
   - component: {fileID: 1407910316}
+  - component: {fileID: 1407910321}
+  - component: {fileID: 1407910320}
   m_Layer: 0
   m_Name: BombBox
   m_TagString: Untagged
@@ -8662,6 +8718,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 36809637}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1407910320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407910315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d5257c2deb58f4586e823ee7485409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombBox
+--- !u!114 &1407910321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407910315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a54442f2f7648244a94f2136e7fee4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &1427500664
 GameObject:
   m_ObjectHideFlags: 0
@@ -9128,6 +9209,8 @@ GameObject:
   - component: {fileID: 1558213905}
   - component: {fileID: 1558213904}
   - component: {fileID: 1558213903}
+  - component: {fileID: 1558213908}
+  - component: {fileID: 1558213907}
   m_Layer: 0
   m_Name: BombBox (3)
   m_TagString: Untagged
@@ -9230,6 +9313,31 @@ Transform:
   m_Children: []
   m_Father: {fileID: 36809637}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1558213907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558213902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d5257c2deb58f4586e823ee7485409, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombBox
+--- !u!114 &1558213908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558213902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a54442f2f7648244a94f2136e7fee4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &1565403370
 GameObject:
   m_ObjectHideFlags: 0
