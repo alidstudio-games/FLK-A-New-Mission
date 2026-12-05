@@ -14,6 +14,8 @@ public class Health : MonoBehaviour, IDamageable
     {
         currentHealth -= damageAmount;
 
+        Debug.Log($"Damage taken: {damageAmount}. Current health: {currentHealth}");
+
         if (currentHealth <= 0f)
             Die();
     }
