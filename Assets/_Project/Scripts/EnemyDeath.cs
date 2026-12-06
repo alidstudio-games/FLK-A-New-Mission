@@ -2,15 +2,27 @@ using UnityEngine;
 
 public class EnemyDeath : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Health health;
+
+    private void Awake()
     {
-        
+        health = GetComponent<Health>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        
+        if (health != null)
+            health.OnHealthDepleted += HandleDeath;
+    }
+
+    private void HandleDeath()
+    {
+        Debug.Log($"{gameObject.name} has died!");
+    }
+
+    private void OnDisable()
+    {
+        if (health != null)
+            health.OnHealthDepleted -= HandleDeath;
     }
 }

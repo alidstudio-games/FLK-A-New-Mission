@@ -3,24 +3,26 @@ using UnityEngine;
 public class Health : MonoBehaviour, IDamageable
 {
     public event System.Action OnHealthDepleted;
+    private LifeState lifeState;
 
     [SerializeField] private float maxHealth = 100f;
     private float currentHealth;
-    private BombBox bombBox;
-
-    void Awake()
-    {
-        bombBox = GetComponent<BombBox>();
-    }
 
     private void OnEnable()
     {
+        lifeState = LifeState.Alive;
+
         currentHealth = maxHealth;
     }
 
     public void TakeDamage(float damageAmount)
     {
-        currentHealth -= damageAmount;
+        if (lifeState != LifeState.Alive) return;
+
+        if (currentHealth < damageAmount)
+            currentHealth = 0f;
+        else 
+            currentHealth -= damageAmount;
 
         Debug.Log($"Damage taken: {damageAmount}. Current health: {currentHealth}");
 
@@ -31,16 +33,9 @@ public class Health : MonoBehaviour, IDamageable
     {
         if (currentHealth <= 0f)
         {
+            lifeState = LifeState.Dead;
+
             OnHealthDepleted?.Invoke();
-
-            Die();
         }
-    }
-
-    private void Die()
-    {
-        gameObject.SetActive(false);
-
-        Debug.Log($"{gameObject.name} died!");
     }
 }
