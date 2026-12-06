@@ -37,7 +37,7 @@ public class BulletPool : MonoBehaviour
         GameObject bullet = bulletPool.Dequeue();
         bullet.transform.SetPositionAndRotation(position, rotation);
 
-        Bullet bulletScript = bullet.GetComponent<Bullet>();    
+        Bullet bulletScript = bullet.GetComponent<Bullet>();
 
         if (bulletScript != null)
         {

@@ -18,6 +18,7 @@ public class EnemyDeath : MonoBehaviour
     private void HandleDeath()
     {
         Debug.Log($"{gameObject.name} has died!");
+        EnemyPool.Instance.ReturnEnemyToPool(gameObject);
     }
 
     private void OnDisable()

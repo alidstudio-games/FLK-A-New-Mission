@@ -4,6 +4,14 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class EnemyAI : MonoBehaviour
 {
+    public enum EnemyPoolState
+    {
+        InPool,
+        InUse
+    }
+
+    public EnemyPoolState poolState;
+
     private NavMeshAgent agent;
     private Transform player;
 
