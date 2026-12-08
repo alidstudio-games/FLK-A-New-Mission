@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 548795384727302515}
   - component: {fileID: 5157571251641245086}
   - component: {fileID: 6887045190937334132}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -195,6 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21344e4cc63ba77438cd27f564838d3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  poolState: 0
   detectionRange: 20
   attackRange: 8
   rotationSpeed: 90
@@ -235,7 +236,7 @@ GameObject:
   - component: {fileID: 1965441421185453797}
   - component: {fileID: 3397194575493328065}
   - component: {fileID: 1113889621080247704}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -323,7 +324,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2386017481869793460}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -357,7 +358,7 @@ GameObject:
   - component: {fileID: 8898766773367398157}
   - component: {fileID: 8288584342647596898}
   - component: {fileID: 8612468049881493317}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Weapon - Avtomat (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 3012106}
   - component: {fileID: 3012105}
   - component: {fileID: 3012104}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -289,7 +289,7 @@ GameObject:
   - component: {fileID: 26683031}
   - component: {fileID: 26683030}
   - component: {fileID: 26683029}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -436,7 +436,7 @@ GameObject:
   - component: {fileID: 42807982}
   - component: {fileID: 42807981}
   - component: {fileID: 42807980}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -548,7 +548,7 @@ GameObject:
   - component: {fileID: 49399745}
   - component: {fileID: 49399744}
   - component: {fileID: 49399743}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -660,7 +660,7 @@ GameObject:
   - component: {fileID: 53414058}
   - component: {fileID: 53414057}
   - component: {fileID: 53414056}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -772,7 +772,7 @@ GameObject:
   - component: {fileID: 85966771}
   - component: {fileID: 85966770}
   - component: {fileID: 85966769}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -886,7 +886,7 @@ GameObject:
   - component: {fileID: 91921927}
   - component: {fileID: 91921926}
   - component: {fileID: 91921925}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -998,7 +998,7 @@ GameObject:
   - component: {fileID: 134548282}
   - component: {fileID: 134548281}
   - component: {fileID: 134548280}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Konteyner (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1110,7 +1110,7 @@ GameObject:
   - component: {fileID: 142591317}
   - component: {fileID: 142591316}
   - component: {fileID: 142591315}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fundament (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1401,7 +1401,7 @@ GameObject:
   - component: {fileID: 199244186}
   - component: {fileID: 199244185}
   - component: {fileID: 199244184}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1811,7 +1811,7 @@ GameObject:
   - component: {fileID: 239976693}
   - component: {fileID: 239976692}
   - component: {fileID: 239976691}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1956,7 +1956,7 @@ GameObject:
   - component: {fileID: 290064136}
   - component: {fileID: 290064135}
   - component: {fileID: 290064134}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2068,7 +2068,7 @@ GameObject:
   - component: {fileID: 306992136}
   - component: {fileID: 306992135}
   - component: {fileID: 306992134}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2332,7 +2332,7 @@ GameObject:
   - component: {fileID: 376790452}
   - component: {fileID: 376790451}
   - component: {fileID: 376790450}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Konteyner (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2444,7 +2444,7 @@ GameObject:
   - component: {fileID: 381691616}
   - component: {fileID: 381691615}
   - component: {fileID: 381691614}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2556,7 +2556,7 @@ GameObject:
   - component: {fileID: 389841291}
   - component: {fileID: 389841290}
   - component: {fileID: 389841289}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2668,7 +2668,7 @@ GameObject:
   - component: {fileID: 396589549}
   - component: {fileID: 396589548}
   - component: {fileID: 396589547}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2780,7 +2780,7 @@ GameObject:
   - component: {fileID: 397168805}
   - component: {fileID: 397168804}
   - component: {fileID: 397168803}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2892,7 +2892,7 @@ GameObject:
   - component: {fileID: 401366513}
   - component: {fileID: 401366512}
   - component: {fileID: 401366511}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3131,7 +3131,7 @@ GameObject:
   - component: {fileID: 420760497}
   - component: {fileID: 420760496}
   - component: {fileID: 420760495}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3243,7 +3243,7 @@ GameObject:
   - component: {fileID: 434901037}
   - component: {fileID: 434901036}
   - component: {fileID: 434901035}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3394,7 +3394,7 @@ GameObject:
   - component: {fileID: 459385250}
   - component: {fileID: 459385249}
   - component: {fileID: 459385248}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3506,7 +3506,7 @@ GameObject:
   - component: {fileID: 472428728}
   - component: {fileID: 472428727}
   - component: {fileID: 472428726}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3618,7 +3618,7 @@ GameObject:
   - component: {fileID: 495391721}
   - component: {fileID: 495391720}
   - component: {fileID: 495391719}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3799,7 +3799,7 @@ GameObject:
   - component: {fileID: 611864619}
   - component: {fileID: 611864618}
   - component: {fileID: 611864617}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3911,7 +3911,7 @@ GameObject:
   - component: {fileID: 622368629}
   - component: {fileID: 622368628}
   - component: {fileID: 622368627}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4023,7 +4023,7 @@ GameObject:
   - component: {fileID: 632197321}
   - component: {fileID: 632197320}
   - component: {fileID: 632197319}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4135,7 +4135,7 @@ GameObject:
   - component: {fileID: 641352881}
   - component: {fileID: 641352880}
   - component: {fileID: 641352879}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4284,7 +4284,7 @@ GameObject:
   - component: {fileID: 652818664}
   - component: {fileID: 652818663}
   - component: {fileID: 652818662}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Konteyner (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4415,6 +4415,7 @@ Transform:
   m_Children:
   - {fileID: 783035151}
   - {fileID: 1433645721}
+  - {fileID: 750570965}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &667090388
@@ -4429,7 +4430,7 @@ GameObject:
   - component: {fileID: 667090392}
   - component: {fileID: 667090391}
   - component: {fileID: 667090390}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Konteyner (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4541,7 +4542,7 @@ GameObject:
   - component: {fileID: 737207893}
   - component: {fileID: 737207892}
   - component: {fileID: 737207891}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4653,7 +4654,7 @@ GameObject:
   - component: {fileID: 737811102}
   - component: {fileID: 737811101}
   - component: {fileID: 737811100}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fundament (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4753,6 +4754,56 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 737811098}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &750570964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 750570965}
+  - component: {fileID: 750570966}
+  m_Layer: 0
+  m_Name: Enemy Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &750570965
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750570964}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 658159411}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &750570966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750570964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c018a0510805be946be97906e70ea5e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  xRange: 73
+  spawnHeight: 1.5
+  zRange: 73
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 72
 --- !u!1 &772825864
 GameObject:
   m_ObjectHideFlags: 0
@@ -4910,7 +4961,7 @@ Transform:
   m_GameObject: {fileID: 772825864}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 1.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5000,7 +5051,7 @@ GameObject:
   - component: {fileID: 795045259}
   - component: {fileID: 795045258}
   - component: {fileID: 795045257}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5112,7 +5163,7 @@ GameObject:
   - component: {fileID: 797051766}
   - component: {fileID: 797051765}
   - component: {fileID: 797051764}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5224,7 +5275,7 @@ GameObject:
   - component: {fileID: 802650307}
   - component: {fileID: 802650306}
   - component: {fileID: 802650305}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5336,7 +5387,7 @@ GameObject:
   - component: {fileID: 819693391}
   - component: {fileID: 819693390}
   - component: {fileID: 819693389}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5671,7 +5722,7 @@ GameObject:
   - component: {fileID: 846832590}
   - component: {fileID: 846832589}
   - component: {fileID: 846832588}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5783,7 +5834,7 @@ GameObject:
   - component: {fileID: 862242631}
   - component: {fileID: 862242630}
   - component: {fileID: 862242629}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6009,7 +6060,7 @@ GameObject:
   - component: {fileID: 875238686}
   - component: {fileID: 875238685}
   - component: {fileID: 875238684}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6200,7 +6251,7 @@ GameObject:
   - component: {fileID: 904260817}
   - component: {fileID: 904260816}
   - component: {fileID: 904260815}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6312,7 +6363,7 @@ GameObject:
   - component: {fileID: 914995447}
   - component: {fileID: 914995446}
   - component: {fileID: 914995445}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Konteyner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6424,7 +6475,7 @@ GameObject:
   - component: {fileID: 917187104}
   - component: {fileID: 917187103}
   - component: {fileID: 917187102}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6538,7 +6589,7 @@ GameObject:
   - component: {fileID: 929257699}
   - component: {fileID: 929257698}
   - component: {fileID: 929257697}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Konteyner (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6682,7 +6733,7 @@ GameObject:
   - component: {fileID: 936241184}
   - component: {fileID: 936241183}
   - component: {fileID: 936241182}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Statue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6905,7 +6956,7 @@ GameObject:
   - component: {fileID: 965060137}
   - component: {fileID: 965060136}
   - component: {fileID: 965060135}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7052,7 +7103,7 @@ GameObject:
   - component: {fileID: 1006486846}
   - component: {fileID: 1006486845}
   - component: {fileID: 1006486844}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7232,7 +7283,7 @@ GameObject:
   - component: {fileID: 1057446591}
   - component: {fileID: 1057446590}
   - component: {fileID: 1057446589}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7410,7 +7461,7 @@ GameObject:
   - component: {fileID: 1134272074}
   - component: {fileID: 1134272073}
   - component: {fileID: 1134272072}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7522,7 +7573,7 @@ GameObject:
   - component: {fileID: 1148434131}
   - component: {fileID: 1148434130}
   - component: {fileID: 1148434129}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7700,7 +7751,7 @@ GameObject:
   - component: {fileID: 1221529869}
   - component: {fileID: 1221529868}
   - component: {fileID: 1221529867}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle Wall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7812,7 +7863,7 @@ GameObject:
   - component: {fileID: 1273053760}
   - component: {fileID: 1273053759}
   - component: {fileID: 1273053758}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7991,7 +8042,7 @@ GameObject:
   - component: {fileID: 1297457396}
   - component: {fileID: 1297457395}
   - component: {fileID: 1297457394}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8103,7 +8154,7 @@ GameObject:
   - component: {fileID: 1337924028}
   - component: {fileID: 1337924027}
   - component: {fileID: 1337924026}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8217,7 +8268,7 @@ GameObject:
   - component: {fileID: 1350360846}
   - component: {fileID: 1350360845}
   - component: {fileID: 1350360844}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle Wall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8329,7 +8380,7 @@ GameObject:
   - component: {fileID: 1358645136}
   - component: {fileID: 1358645135}
   - component: {fileID: 1358645134}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8441,7 +8492,7 @@ GameObject:
   - component: {fileID: 1381150137}
   - component: {fileID: 1381150136}
   - component: {fileID: 1381150135}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fundament (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8810,7 +8861,7 @@ GameObject:
   - component: {fileID: 1487811669}
   - component: {fileID: 1487811668}
   - component: {fileID: 1487811667}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Favvora_Fundaments (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8924,7 +8975,7 @@ GameObject:
   - component: {fileID: 1524898714}
   - component: {fileID: 1524898713}
   - component: {fileID: 1524898712}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9036,7 +9087,7 @@ GameObject:
   - component: {fileID: 1529407210}
   - component: {fileID: 1529407209}
   - component: {fileID: 1529407208}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main_Wall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9334,7 +9385,7 @@ GameObject:
   - component: {fileID: 1577700912}
   - component: {fileID: 1577700911}
   - component: {fileID: 1577700910}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9446,7 +9497,7 @@ GameObject:
   - component: {fileID: 1606252284}
   - component: {fileID: 1606252283}
   - component: {fileID: 1606252282}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9558,7 +9609,7 @@ GameObject:
   - component: {fileID: 1626479315}
   - component: {fileID: 1626479314}
   - component: {fileID: 1626479313}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle Wall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9724,7 +9775,7 @@ GameObject:
   - component: {fileID: 1657710328}
   - component: {fileID: 1657710327}
   - component: {fileID: 1657710326}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fundament (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9836,7 +9887,7 @@ GameObject:
   - component: {fileID: 1660881640}
   - component: {fileID: 1660881639}
   - component: {fileID: 1660881638}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9948,7 +9999,7 @@ GameObject:
   - component: {fileID: 1667640569}
   - component: {fileID: 1667640568}
   - component: {fileID: 1667640567}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10060,7 +10111,7 @@ GameObject:
   - component: {fileID: 1679677789}
   - component: {fileID: 1679677788}
   - component: {fileID: 1679677787}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Favvora_Fundaments (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10174,7 +10225,7 @@ GameObject:
   - component: {fileID: 1692466255}
   - component: {fileID: 1692466254}
   - component: {fileID: 1692466253}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10376,7 +10427,7 @@ GameObject:
   - component: {fileID: 1743791710}
   - component: {fileID: 1743791709}
   - component: {fileID: 1743791708}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10558,7 +10609,7 @@ GameObject:
   - component: {fileID: 1782021928}
   - component: {fileID: 1782021927}
   - component: {fileID: 1782021926}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10670,7 +10721,7 @@ GameObject:
   - component: {fileID: 1787535070}
   - component: {fileID: 1787535069}
   - component: {fileID: 1787535068}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10784,7 +10835,7 @@ GameObject:
   - component: {fileID: 1806779455}
   - component: {fileID: 1806779454}
   - component: {fileID: 1806779453}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10898,7 +10949,7 @@ GameObject:
   - component: {fileID: 1807256084}
   - component: {fileID: 1807256083}
   - component: {fileID: 1807256082}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle_Wall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11010,7 +11061,7 @@ GameObject:
   - component: {fileID: 1813323237}
   - component: {fileID: 1813323236}
   - component: {fileID: 1813323235}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Favvora_Fundaments
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11124,7 +11175,7 @@ GameObject:
   - component: {fileID: 1834277503}
   - component: {fileID: 1834277502}
   - component: {fileID: 1834277501}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11236,7 +11287,7 @@ GameObject:
   - component: {fileID: 1842782143}
   - component: {fileID: 1842782142}
   - component: {fileID: 1842782141}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11350,7 +11401,7 @@ GameObject:
   - component: {fileID: 1872114010}
   - component: {fileID: 1872114009}
   - component: {fileID: 1872114008}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11462,7 +11513,7 @@ GameObject:
   - component: {fileID: 1894117690}
   - component: {fileID: 1894117689}
   - component: {fileID: 1894117688}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fundament
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11574,7 +11625,7 @@ GameObject:
   - component: {fileID: 1911849492}
   - component: {fileID: 1911849491}
   - component: {fileID: 1911849490}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11722,7 +11773,7 @@ GameObject:
   - component: {fileID: 1930362388}
   - component: {fileID: 1930362387}
   - component: {fileID: 1930362386}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11834,7 +11885,7 @@ GameObject:
   - component: {fileID: 1932487859}
   - component: {fileID: 1932487858}
   - component: {fileID: 1932487857}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11979,7 +12030,7 @@ GameObject:
   - component: {fileID: 1964604318}
   - component: {fileID: 1964604317}
   - component: {fileID: 1964604316}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle Wall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12091,7 +12142,7 @@ GameObject:
   - component: {fileID: 2019834515}
   - component: {fileID: 2019834514}
   - component: {fileID: 2019834513}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12203,7 +12254,7 @@ GameObject:
   - component: {fileID: 2023556001}
   - component: {fileID: 2023556000}
   - component: {fileID: 2023555999}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12317,7 +12368,7 @@ GameObject:
   - component: {fileID: 2077480998}
   - component: {fileID: 2077480997}
   - component: {fileID: 2077480996}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12429,7 +12480,7 @@ GameObject:
   - component: {fileID: 2110742427}
   - component: {fileID: 2110742426}
   - component: {fileID: 2110742425}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle_Wall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12541,7 +12592,7 @@ GameObject:
   - component: {fileID: 2122122137}
   - component: {fileID: 2122122136}
   - component: {fileID: 2122122135}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacle Wall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12653,7 +12704,7 @@ GameObject:
   - component: {fileID: 2126005992}
   - component: {fileID: 2126005991}
   - component: {fileID: 2126005990}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Boxes (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12765,7 +12816,7 @@ GameObject:
   - component: {fileID: 2135435196}
   - component: {fileID: 2135435195}
   - component: {fileID: 2135435194}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12879,7 +12930,7 @@ GameObject:
   - component: {fileID: 2139989022}
   - component: {fileID: 2139989021}
   - component: {fileID: 2139989020}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12979,63 +13030,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139989018}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &3694764562268324477
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 221946422424488049, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_Name
-      value: Enemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 29.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.45
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 3.41273
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7135721522037714333, guid: 04f7397849121ef449784db505784e4f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 04f7397849121ef449784db505784e4f, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -13046,4 +13040,3 @@ SceneRoots:
   - {fileID: 239792123}
   - {fileID: 772825870}
   - {fileID: 658159411}
-  - {fileID: 3694764562268324477}

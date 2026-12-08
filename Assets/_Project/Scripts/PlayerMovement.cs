@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
+    private GameManager gameManager;
+    private bool inputActionsEnabled;
+
     [SerializeField] private Weapon currentWeapon;
     [SerializeField] private Camera aimCamera;
 
@@ -27,25 +30,51 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
+        gameManager = GameObject.Find("Game Manager")?.GetComponent<GameManager>();
         controller = GetComponent<CharacterController>();
         inputActions = new InputSystem_Actions();
     }
 
     private void OnEnable()
     {
-        moveAction = inputActions.Player.Move;
-        aimPositionAction = inputActions.Player.AimPosition;
-        jumpAction = inputActions.Player.Jump;
-        fireAction = inputActions.Player.Fire;
+        if (inputActions != null)
+        {
+            moveAction = inputActions.Player.Move;
+            aimPositionAction = inputActions.Player.AimPosition;
+            jumpAction = inputActions.Player.Jump;
+            fireAction = inputActions.Player.Fire;
 
-        moveAction.Enable();
-        aimPositionAction.Enable();
-        jumpAction.Enable();
-        fireAction.Enable();
+            if (!CheckInputActionsNull())
+            {
+                return;
+            }
+
+            moveAction.Enable();
+            aimPositionAction.Enable();
+            jumpAction.Enable();
+            fireAction.Enable();
+
+            inputActionsEnabled = true;
+        }
     }
 
     private void Update()
     {
+        if (gameManager == null || gameManager.isGameOver)
+        {
+            if (inputActionsEnabled)
+            {
+                inputActionsEnabled = false;
+
+                DisableInputActions();
+            }
+
+            currentPlanarVelocity = Vector3.zero;
+            verticalVelocity = 0f;
+
+            return;
+        }
+
         ManagePlayerJump();
         ManagePlayerMovement();
         ManagePlayerRotation();
@@ -54,12 +83,41 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDisable()
     {
-        moveAction.Disable();
-        aimPositionAction.Disable();
-        jumpAction.Disable();
-        fireAction.Disable();
+        DisableInputActions();
 
         currentPlanarVelocity = Vector3.zero;
+        verticalVelocity = 0f;
+    }
+
+    private void DisableInputActions()
+    {
+        if (inputActions != null)
+        {
+            if (!CheckInputActionsNull())
+            {
+                return;
+            }
+
+            moveAction.Disable();
+            aimPositionAction.Disable();
+            jumpAction.Disable();
+            fireAction.Disable();
+
+            inputActionsEnabled = false;
+        }
+    }
+
+    private bool CheckInputActionsNull()
+    {
+        if (moveAction == null || aimPositionAction == null || jumpAction == null || fireAction == null)
+        {
+            Debug.LogError("One or more input actions are not assigned in the InputSystem_Actions.");
+            return false;
+        }
+        else
+        {
+            return true;
+        }
     }
 
     private void OnDestroy()
