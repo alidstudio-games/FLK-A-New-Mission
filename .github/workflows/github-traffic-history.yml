@@ -1,0 +1,39 @@
+name: GitHub Traffic tarixini saqlash
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-traffic-history
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repozitoriy fayllarini olish
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Traffic ma’lumotlarini qayd etish
+        env:
+          TRAFFIC_API_TOKEN: ${{ secrets.TRAFFIC_API_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/capture_github_traffic.py
+
+      - name: Tarix faylini repoga yozish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add traffic/github-traffic-history.json
+          if git diff --cached --quiet; then
+            echo "Traffic tarixi o‘zgarmadi."
+          else
+            git commit -m "chore: update GitHub traffic history"
+            git push
+          fi
