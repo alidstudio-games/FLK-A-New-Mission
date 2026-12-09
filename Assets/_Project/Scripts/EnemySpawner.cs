@@ -3,18 +3,36 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     private EnemyPool enemyPool;
+    private EnemyDeath[] enemyDeath;
 
     [SerializeField] private float xRange = 73f;
     [SerializeField] private float spawnHeight = 1.5f;
     [SerializeField] private float zRange = 73f;
-    [SerializeField] private LayerMask obstacleLayer; // Faqat to'siq va dushmanlar qatlamini tanlang
+    [SerializeField] private LayerMask obstacleLayer;
 
     private const float maxRotation = 360f;
-    private const int maxSpawnAttempts = 30; // Cheksiz siklning oldini olish uchun limit
+    private const int maxSpawnAttempts = 30;
+
+    [SerializeField] private int spawnCount = 1;
+    private int defeatedEnemiesCount = 0;
+
+    private bool allEnemiesDefeated;
+    private bool hasReachedToMaxEnemies;
+    private int maxEnemies = 20;
 
     private void Awake()
     {
         enemyPool = FindAnyObjectByType<EnemyPool>();
+    }
+
+    private void OnEnable()
+    {
+        allEnemiesDefeated = false;
+        
+        if (enemyPool != null)
+        {
+            enemyDeath = new EnemyDeath[maxEnemies];
+        }
     }
 
     private void Start()
@@ -22,11 +40,77 @@ public class EnemySpawner : MonoBehaviour
         SpawnEnemy();
     }
 
+    private void Update()
+    {
+        if (enemyDeath == null || enemyDeath.Length == 0)
+        {
+            return;
+        }
+
+        foreach (var enemyD in enemyDeath)
+        {
+            if(enemyD == null)
+            {
+                continue;
+            }
+
+            if (enemyD.HasEnemyDied() && !enemyD.deathAlreadyCounted)
+            {
+                enemyD.deathAlreadyCounted = true;
+
+                defeatedEnemiesCount++;
+                Debug.Log($"Defeated Enemies Count: {defeatedEnemiesCount}");
+
+                if (spawnCount == defeatedEnemiesCount)
+                {
+                    allEnemiesDefeated = true;
+
+                    if (spawnCount < maxEnemies)
+                    {
+                        hasReachedToMaxEnemies = false;
+                    }
+                }
+            }
+        }
+
+        if (allEnemiesDefeated && !hasReachedToMaxEnemies)
+        {
+            enemyDeath = new EnemyDeath[maxEnemies];
+
+            if (spawnCount < maxEnemies)
+            {
+                spawnCount++; // Increase the spawn count for the next wave
+            }
+            else if (spawnCount == maxEnemies)
+            {
+                hasReachedToMaxEnemies = true;
+                return;
+            }
+
+            Debug.Log("All enemies defeated. Spawning new enemies.");
+            defeatedEnemiesCount = 0;
+            SpawnEnemy();
+
+            allEnemiesDefeated = false;
+        }
+    }
+
     private void SpawnEnemy()
     {
         if (enemyPool == null) return;
 
-        enemyPool.EnemyFromPool(SpawnPosition(), EnemyRotation());
+        if (spawnCount > 0)
+        {
+            for (int i = 0; i < spawnCount; i++)
+            {
+                GameObject enemy = enemyPool.EnemyFromPool(SpawnPosition(), EnemyRotation());
+
+                if (enemy != null)
+                {
+                    enemyDeath[i] = enemy.GetComponent<EnemyDeath>();
+                }
+            }
+        }
     }
 
     private Vector3 SpawnPosition()

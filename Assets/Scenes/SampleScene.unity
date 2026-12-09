@@ -4804,6 +4804,7 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 72
+  spawnCount: 20
 --- !u!1 &772825864
 GameObject:
   m_ObjectHideFlags: 0
