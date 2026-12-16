@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
+    public event Action BulletFired;
+
     [SerializeField] private Transform firePoint;
     [SerializeField] private float fireRate = 0.15f;
     private float nextFireTime;
@@ -18,6 +21,7 @@ public class Weapon : MonoBehaviour
             if (BulletPool.Instance != null && firePoint != null)
             {
                 BulletPool.Instance.GetBullet(firePoint.position, firePoint.rotation, teamType, damage);
+                BulletFired?.Invoke();
             }
         }
     }

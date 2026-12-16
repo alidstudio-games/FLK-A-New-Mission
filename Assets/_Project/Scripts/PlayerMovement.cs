@@ -28,11 +28,16 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private float gravityMultiplier = 2f;
 
+    private Animator animator;
+    private bool subscribedToShootEvent = false;
+
     private void Awake()
     {
         gameManager = GameObject.Find("Game Manager")?.GetComponent<GameManager>();
         controller = GetComponent<CharacterController>();
         inputActions = new InputSystem_Actions();
+
+        animator = GetComponentInChildren<Animator>();
     }
 
     private void OnEnable()
@@ -55,6 +60,13 @@ public class PlayerMovement : MonoBehaviour
             fireAction.Enable();
 
             inputActionsEnabled = true;
+        }
+
+        if (currentWeapon != null && !subscribedToShootEvent)
+        {
+            subscribedToShootEvent = true;
+
+            currentWeapon.BulletFired += PlayShootAnimation;
         }
     }
 
@@ -83,6 +95,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDisable()
     {
+        if (currentWeapon != null && subscribedToShootEvent)
+        {
+            subscribedToShootEvent = false;
+
+            currentWeapon.BulletFired -= PlayShootAnimation;
+        }
+
         DisableInputActions();
 
         currentPlanarVelocity = Vector3.zero;
@@ -146,6 +165,18 @@ public class PlayerMovement : MonoBehaviour
         currentPlanarVelocity = Vector3.MoveTowards(currentPlanarVelocity, targetVelocity, acceleration * Time.deltaTime);
         Vector3 velocity = currentPlanarVelocity + Vector3.up * verticalVelocity;
 
+        if (animator != null)
+        {
+            if (input.sqrMagnitude > 0.015f || currentPlanarVelocity.sqrMagnitude > 0.015f)
+            {
+                animator.SetBool("IsRunning", true);
+            }
+            else
+            {
+                animator.SetBool("IsRunning", false);
+            }
+        }
+
         controller.Move(velocity * Time.deltaTime);
     }
 
@@ -179,9 +210,22 @@ public class PlayerMovement : MonoBehaviour
 
     private void ManageFireInput()
     {
-        if (fireAction.IsPressed() && currentWeapon != null)
+        if (currentWeapon == null)
+        {
+            return;
+        }
+
+        if (fireAction.IsPressed())
         {
             currentWeapon.Shoot();
+        }
+    }
+
+    private void PlayShootAnimation()
+    {
+        if (animator != null)
+        {
+            animator.SetTrigger("Shoot");
         }
     }
 }

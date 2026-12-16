@@ -100,7 +100,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (player == null)
         {
-            if(gameManager != null)
+            if (gameManager != null)
             {
                 gameManager.isGameOver = true;
             }
@@ -110,7 +110,7 @@ public class EnemyAI : MonoBehaviour
 
         bool playerIsActive = player.gameObject.activeInHierarchy;
 
-        if(!playerIsActive)
+        if (!playerIsActive)
         {
             if (gameManager != null)
             {
