@@ -23,6 +23,7 @@ public class EnemyPool : MonoBehaviour
 
         CreateEnemyObjectsForPool();
     }
+
     private void CreateEnemyObjectsForPool()
     {
         if (enemyPrefab != null)
@@ -35,6 +36,7 @@ public class EnemyPool : MonoBehaviour
                 enemyPool.Enqueue(enemy);
 
                 enemyAI = enemy.GetComponent<EnemyAI>();
+
                 if (enemyAI != null)
                 {
                     enemyAI.poolState = EnemyAI.EnemyPoolState.InPool;

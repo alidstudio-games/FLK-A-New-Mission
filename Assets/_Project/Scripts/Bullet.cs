@@ -32,8 +32,9 @@ public class Bullet : MonoBehaviour
     {
         Debug.Log($"Hit: {other.gameObject.name}");
 
-        bool teamMemberExists = other.TryGetComponent<TeamMember>(out TeamMember teamMember);
-        IDamageable damageable = other.GetComponent<IDamageable>();
+        TeamMember teamMember = other.GetComponentInParent<TeamMember>();
+        IDamageable damageable = other.GetComponentInParent<IDamageable>();
+        bool teamMemberExists = teamMember != null;
         bool damageableExists = damageable != null;
 
         if (teamMemberExists && damageableExists)

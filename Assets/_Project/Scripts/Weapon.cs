@@ -14,15 +14,28 @@ public class Weapon : MonoBehaviour
 
     public void Shoot()
     {
-        if (Time.time >= nextFireTime)
+        if (firePoint != null)
         {
-            nextFireTime = Time.time + fireRate;
-
-            if (BulletPool.Instance != null && firePoint != null)
-            {
-                BulletPool.Instance.GetBullet(firePoint.position, firePoint.rotation, teamType, damage);
-                BulletFired?.Invoke();
-            }
+            Shoot(firePoint.position + firePoint.forward);
         }
+    }
+
+    public void Shoot(Vector3 targetPosition)
+    {
+        if (Time.time < nextFireTime || firePoint == null || BulletPool.Instance == null)
+        {
+            return;
+        }
+
+        Vector3 shotDirection = targetPosition - firePoint.position;
+        if (shotDirection.sqrMagnitude <= 0.0001f)
+        {
+            return;
+        }
+
+        nextFireTime = Time.time + fireRate;
+        Quaternion bulletRotation = Quaternion.LookRotation(shotDirection);
+        BulletPool.Instance.GetBullet(firePoint.position, bulletRotation, teamType, damage);
+        BulletFired?.Invoke();
     }
 }

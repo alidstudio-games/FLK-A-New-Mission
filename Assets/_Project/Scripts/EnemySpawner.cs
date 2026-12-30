@@ -2,36 +2,47 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
+    private GameManager gameManager;
     private EnemyPool enemyPool;
     private EnemyDeath[] enemyDeath;
 
     [SerializeField] private float xRange = 73f;
-    [SerializeField] private float spawnHeight = 1.5f;
     [SerializeField] private float zRange = 73f;
     [SerializeField] private LayerMask obstacleLayer;
+    [SerializeField] private float minSpawnDistance = 30f;
+    [SerializeField] private Transform player;
 
-    private const float maxRotation = 360f;
-    private const int maxSpawnAttempts = 30;
+    private const float MaxRotation = 360f;
+    private const int MaxSpawnAttempts = 30;
+    private const int IncreasingNumberOfEnemies = 2;
 
-    [SerializeField] private int spawnCount = 1;
-    private int defeatedEnemiesCount = 0;
+    [SerializeField] private int spawnCount = 2;
+    [SerializeField] private int maxEnemies = 40;
+    [SerializeField] private int maxLevel = 20;
+
+    private int spawnedEnemiesThisWave;
+    private int defeatedEnemiesCount;
+    private int playerLV = 1;
 
     private bool allEnemiesDefeated;
-    private bool hasReachedToMaxEnemies;
-    private int maxEnemies = 20;
+    private bool hasReachedToMaxLevel;
 
     private void Awake()
     {
+        gameManager = FindAnyObjectByType<GameManager>();
         enemyPool = FindAnyObjectByType<EnemyPool>();
     }
 
     private void OnEnable()
     {
         allEnemiesDefeated = false;
-        
-        if (enemyPool != null)
+        hasReachedToMaxLevel = false;
+
+        if (gameManager != null)
         {
-            enemyDeath = new EnemyDeath[maxEnemies];
+            gameManager.ManageDefeatedEnemiesCount(0);
+            gameManager.ManageSpawnedEnemiesCount(0);
+            gameManager.ManageLevelCount(playerLV);
         }
     }
 
@@ -47,9 +58,9 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        foreach (var enemyD in enemyDeath)
+        foreach (EnemyDeath enemyD in enemyDeath)
         {
-            if(enemyD == null)
+            if (enemyD == null)
             {
                 continue;
             }
@@ -57,94 +68,154 @@ public class EnemySpawner : MonoBehaviour
             if (enemyD.HasEnemyDied() && !enemyD.deathAlreadyCounted)
             {
                 enemyD.deathAlreadyCounted = true;
-
                 defeatedEnemiesCount++;
-                Debug.Log($"Defeated Enemies Count: {defeatedEnemiesCount}");
 
-                if (spawnCount == defeatedEnemiesCount)
+                if (gameManager != null)
                 {
-                    allEnemiesDefeated = true;
-
-                    if (spawnCount < maxEnemies)
-                    {
-                        hasReachedToMaxEnemies = false;
-                    }
+                    gameManager.ManageDefeatedEnemiesCount(defeatedEnemiesCount);
                 }
+
+                Debug.Log($"Mag‘lub bo‘lgan dushmanlar: {defeatedEnemiesCount}");
             }
         }
 
-        if (allEnemiesDefeated && !hasReachedToMaxEnemies)
+        if (spawnedEnemiesThisWave > 0 &&
+            defeatedEnemiesCount >= spawnedEnemiesThisWave)
         {
-            enemyDeath = new EnemyDeath[maxEnemies];
-
-            if (spawnCount < maxEnemies)
-            {
-                spawnCount++; // Increase the spawn count for the next wave
-            }
-            else if (spawnCount == maxEnemies)
-            {
-                hasReachedToMaxEnemies = true;
-                return;
-            }
-
-            Debug.Log("All enemies defeated. Spawning new enemies.");
-            defeatedEnemiesCount = 0;
-            SpawnEnemy();
-
-            allEnemiesDefeated = false;
+            allEnemiesDefeated = true;
         }
+
+        if (!allEnemiesDefeated || hasReachedToMaxLevel)
+        {
+            return;
+        }
+
+        if (playerLV >= maxLevel)
+        {
+            hasReachedToMaxLevel = true;
+            Debug.Log("Barcha darajalar yakunlandi.");
+            return;
+        }
+
+        playerLV++;
+        spawnCount = Mathf.Min(
+            spawnCount + IncreasingNumberOfEnemies,
+            maxEnemies);
+
+        defeatedEnemiesCount = 0;
+        allEnemiesDefeated = false;
+
+        Debug.Log($"Keyingi daraja boshlanmoqda: {playerLV}");
+        SpawnEnemy();
     }
 
     private void SpawnEnemy()
     {
-        if (enemyPool == null) return;
-
-        if (spawnCount > 0)
+        if (enemyPool == null)
         {
-            for (int i = 0; i < spawnCount; i++)
-            {
-                GameObject enemy = enemyPool.EnemyFromPool(SpawnPosition(), EnemyRotation());
+            Debug.LogError("EnemyPool topilmadi.", this);
+            return;
+        }
 
-                if (enemy != null)
-                {
-                    enemyDeath[i] = enemy.GetComponent<EnemyDeath>();
-                }
+        if (player == null)
+        {
+            Debug.LogError("Player havolasi Inspector’da belgilanmagan.", this);
+            return;
+        }
+
+        int enemiesToSpawn = Mathf.Min(spawnCount, maxEnemies);
+
+        enemyDeath = new EnemyDeath[enemiesToSpawn];
+        spawnedEnemiesThisWave = 0;
+
+        if (gameManager != null)
+        {
+            gameManager.ManageDefeatedEnemiesCount(0);
+            gameManager.ManageSpawnedEnemiesCount(0);
+            gameManager.ManageLevelCount(playerLV);
+        }
+
+        for (int i = 0; i < enemiesToSpawn; i++)
+        {
+            if (!TryGetSpawnPosition(out Vector3 spawnPosition))
+            {
+                Debug.LogWarning(
+                    $"Mos spawn nuqtasi topilmadi. Urinishlar soni: {MaxSpawnAttempts}.",
+                    this);
+                break;
+            }
+
+            GameObject enemy = enemyPool.EnemyFromPool(
+                spawnPosition,
+                EnemyRotation());
+
+            if (enemy == null)
+            {
+                Debug.LogWarning("EnemyPool’dan Enemy olinmadi.", this);
+                continue;
+            }
+
+            EnemyDeath death = enemy.GetComponent<EnemyDeath>();
+
+            if (death == null)
+            {
+                Debug.LogError("Enemy obyektida EnemyDeath komponenti yo‘q.", enemy);
+                continue;
+            }
+
+            enemyDeath[i] = death;
+            spawnedEnemiesThisWave++;
+
+            if (gameManager != null)
+            {
+                gameManager.ManageSpawnedEnemiesCount(spawnedEnemiesThisWave);
             }
         }
     }
 
-    private Vector3 SpawnPosition()
+    private bool TryGetSpawnPosition(out Vector3 spawnPosition)
     {
-        for (int i = 0; i < maxSpawnAttempts; i++)
-        {
-            Vector3 randomPosition = GetRandomPosition();
+        spawnPosition = default;
 
-            if (IsLocationSuitable(randomPosition))
+        for (int i = 0; i < MaxSpawnAttempts; i++)
+        {
+            Vector3 candidate = GetRandomPosition();
+
+            if (IsLocationSuitable(candidate))
             {
-                return randomPosition;
+                spawnPosition = candidate;
+                return true;
             }
         }
 
-        Debug.LogWarning("Could not find a suitable spawn position after " + maxSpawnAttempts + " attempts. Spawning at default position.");
-        return new Vector3(0f, spawnHeight, 0f);
+        return false;
     }
 
     private Vector3 GetRandomPosition()
     {
-        float xRandomRange = Random.Range(-xRange, xRange);
-        float zRandomRange = Random.Range(-zRange, zRange);
+        float x = Random.Range(-xRange, xRange);
+        float z = Random.Range(-zRange, zRange);
 
-        return new Vector3(xRandomRange, spawnHeight, zRandomRange);
+        return new Vector3(x, 0f, z);
     }
 
     private bool IsLocationSuitable(Vector3 position)
     {
-        return !Physics.CheckSphere(position, 1f, obstacleLayer);
+        float dx = position.x - player.position.x;
+        float dz = position.z - player.position.z;
+
+        bool farEnough =
+            dx * dx + dz * dz >= minSpawnDistance * minSpawnDistance;
+
+        bool noObstacle =
+            !Physics.CheckSphere(position, 1f, obstacleLayer);
+
+        return farEnough && noObstacle;
     }
 
     private Quaternion EnemyRotation()
     {
-        float yRandomRotation = Random.Range(0f, maxRotation);
+        float yRandomRotation = Random.Range(0f, MaxRotation);
         return Quaternion.Euler(0f, yRandomRotation, 0f);
     }
 }

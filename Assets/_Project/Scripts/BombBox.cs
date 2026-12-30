@@ -2,45 +2,79 @@ using UnityEngine;
 
 public class BombBox : MonoBehaviour
 {
-    private BombBoxState currentState;
-    private Health health;
-
     private enum BombBoxState
     {
         Idle,
-        Exploding,
         Destroyed
     }
+
+    private BombBoxState currentState;
+    private Health health;
+
+    [SerializeField] private ParticleSystem explosionEffect;
 
     private void Awake()
     {
         health = GetComponent<Health>();
+        currentState = BombBoxState.Idle;
     }
 
     private void OnEnable()
     {
-        if(health != null)
-            health.OnHealthDepleted += Explode;
-    }
-
-    private void Start()
-    {
         currentState = BombBoxState.Idle;
+
+        if (health != null)
+        {
+            health.OnHealthDepleted += Explode;
+        }
     }
 
     public void Explode()
     {
-        if (currentState == BombBoxState.Idle)
+        if (currentState != BombBoxState.Idle)
         {
-            currentState = BombBoxState.Exploding;
-            // Add explosion logic here (e.g., play animation, apply damage, etc.)
-            Debug.Log("BombBox is exploding!");
+            return;
         }
+
+        currentState = BombBoxState.Destroyed;
+
+        if (health != null)
+        {
+            health.OnHealthDepleted -= Explode;
+        }
+
+        if (explosionEffect != null)
+        {
+            ParticleSystem effectInstance = Instantiate(
+                explosionEffect,
+                transform.position,
+                explosionEffect.transform.rotation);
+
+            ParticleSystem[] particleSystems = effectInstance.GetComponentsInChildren<ParticleSystem>(true);
+            foreach (ParticleSystem particleSystem in particleSystems)
+            {
+                ParticleSystem.MainModule main = particleSystem.main;
+                main.loop = false;
+                main.playOnAwake = false;
+            }
+
+            effectInstance.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            effectInstance.Play(true);
+            Destroy(effectInstance.gameObject, 8f);
+        }
+        else
+        {
+            Debug.LogError("BombBox: Explosion Effect prefab is not assigned.", this);
+        }
+
+        Destroy(gameObject);
     }
 
     private void OnDisable()
     {
         if (health != null)
+        {
             health.OnHealthDepleted -= Explode;
+        }
     }
 }

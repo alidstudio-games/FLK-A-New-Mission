@@ -4,9 +4,11 @@ public class PlayerDeath : MonoBehaviour
 {
     private Health health;
     private GameManager gameManager;
+    private Animator animator;
 
     private void Awake()
     {
+        animator = GetComponentInChildren<Animator>();
         health = GetComponent<Health>();
         gameManager = FindAnyObjectByType<GameManager>();
     }
@@ -19,7 +21,10 @@ public class PlayerDeath : MonoBehaviour
 
     private void HandleDeath()
     {
-        Debug.Log("Player has died!");
+        if (animator != null)
+        {
+            animator.enabled = false;
+        }
 
         if (gameManager != null)
         {

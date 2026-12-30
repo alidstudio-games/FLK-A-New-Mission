@@ -24,6 +24,10 @@ public class EnemyAI : MonoBehaviour
     private float angleToPlayer;
 
     private GameManager gameManager;
+    private Animator animator;
+
+    private static readonly int IsRunningParameter = Animator.StringToHash("IsRunning");
+    private static readonly int ShootParameter = Animator.StringToHash("Shoot");
 
     private void Awake()
     {
@@ -31,7 +35,56 @@ public class EnemyAI : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
         gameManager = GameObject.Find("Game Manager")?.GetComponent<GameManager>();
 
+        animator = GetComponentInChildren<Animator>();
+
         agent.updateRotation = false; // Disable automatic rotation by NavMeshAgent
+    }
+
+    private void OnEnable()
+    {
+        if (animator != null)
+        {
+            animator.SetBool(IsRunningParameter, false);
+            animator.ResetTrigger(ShootParameter);
+        }
+
+        if (currentWeapon != null)
+        {
+            currentWeapon.BulletFired += HandleWeaponBulletFired;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (currentWeapon != null)
+        {
+            currentWeapon.BulletFired -= HandleWeaponBulletFired;
+        }
+
+        if (animator != null)
+        {
+            animator.SetBool(IsRunningParameter, false);
+            animator.ResetTrigger(ShootParameter);
+        }
+    }
+
+    private void HandleWeaponBulletFired()
+    {
+        if (animator != null)
+        {
+            animator.SetTrigger(ShootParameter);
+        }
+    }
+
+    private void UpdateRunningAnimation()
+    {
+        if (animator == null)
+        {
+            return;
+        }
+
+        bool isRunning = !agent.isStopped && agent.velocity.sqrMagnitude > 0.04f;
+        animator.SetBool(IsRunningParameter, isRunning);
     }
 
     // Update is called once per frame
@@ -40,12 +93,14 @@ public class EnemyAI : MonoBehaviour
         if (!CheckPlayerNotNull())
         {
             agent.isStopped = true;
+            UpdateRunningAnimation();
             return;
         }
 
         if (gameManager != null && gameManager.isGameOver)
         {
             agent.isStopped = true;
+            UpdateRunningAnimation();
             return;
         }
 
@@ -53,6 +108,7 @@ public class EnemyAI : MonoBehaviour
 
         ManageEnemyAIRotation();
         ManageEnemyAIMovement();
+        UpdateRunningAnimation();
     }
 
     private void ManageEnemyAIMovement()
@@ -68,7 +124,7 @@ public class EnemyAI : MonoBehaviour
 
             if (currentWeapon != null && angleToPlayer <= 10 && gameManager != null && !gameManager.isGameOver)
             {
-                currentWeapon.Shoot();
+                currentWeapon.Shoot(player.position + Vector3.up);
             }
         }
         else
