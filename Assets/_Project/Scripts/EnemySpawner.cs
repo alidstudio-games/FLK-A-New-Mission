@@ -16,7 +16,7 @@ public class EnemySpawner : MonoBehaviour
     private const int MaxSpawnAttempts = 30;
     private const int IncreasingNumberOfEnemies = 2;
 
-    [SerializeField] private int spawnCount = 2;
+    [SerializeField] private int spawnCount = 1;
     [SerializeField] private int maxEnemies = 40;
     [SerializeField] private int maxLevel = 20;
 
@@ -27,10 +27,28 @@ public class EnemySpawner : MonoBehaviour
     private bool allEnemiesDefeated;
     private bool hasReachedToMaxLevel;
 
+    private static int pendingRetryLevel;
+
+    public static void PrepareRetry(int level)
+    {
+        pendingRetryLevel = level;
+    }
+
     private void Awake()
     {
         gameManager = FindAnyObjectByType<GameManager>();
         enemyPool = FindAnyObjectByType<EnemyPool>();
+
+        if (pendingRetryLevel > 0)
+        {
+            playerLV = pendingRetryLevel;
+            spawnCount = Mathf.Min(
+                1 + (playerLV - 1) * IncreasingNumberOfEnemies,
+                maxEnemies
+            );
+
+            pendingRetryLevel = 0;
+        }
     }
 
     private void OnEnable()
@@ -99,8 +117,9 @@ public class EnemySpawner : MonoBehaviour
 
         playerLV++;
         spawnCount = Mathf.Min(
-            spawnCount + IncreasingNumberOfEnemies,
-            maxEnemies);
+            1 + (playerLV - 1) * IncreasingNumberOfEnemies,
+            maxEnemies
+        );
 
         defeatedEnemiesCount = 0;
         allEnemiesDefeated = false;

@@ -72,7 +72,17 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (gameManager == null || gameManager.isGameOver)
+        if (gameManager == null)
+        {
+            return;
+        }
+
+        if (gameManager.isPaused)
+        {
+            return;
+        }
+
+        if (gameManager.isGameOver)
         {
             if (inputActionsEnabled)
             {

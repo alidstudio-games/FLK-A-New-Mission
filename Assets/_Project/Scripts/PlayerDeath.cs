@@ -28,7 +28,7 @@ public class PlayerDeath : MonoBehaviour
 
         if (gameManager != null)
         {
-            gameManager.isGameOver = true;
+            gameManager.HandlePlayerDeath();
         }
     }
 

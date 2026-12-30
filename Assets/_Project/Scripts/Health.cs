@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class Health : MonoBehaviour, IDamageable
 {
+    public event System.Action<float> OnHealthChanged;
+
+    public float CurrentHealth => currentHealth;
+
     public event System.Action OnHealthDepleted;
     private LifeState lifeState;
 
@@ -13,6 +17,7 @@ public class Health : MonoBehaviour, IDamageable
         lifeState = LifeState.Alive;
 
         currentHealth = maxHealth;
+        OnHealthChanged?.Invoke(currentHealth);
     }
 
     public void TakeDamage(float damageAmount)
@@ -25,6 +30,8 @@ public class Health : MonoBehaviour, IDamageable
             currentHealth -= damageAmount;
 
         Debug.Log($"Damage taken: {damageAmount}. Current health: {currentHealth}");
+
+        OnHealthChanged?.Invoke(currentHealth);
 
         CheckObjectLifePoint();
     }

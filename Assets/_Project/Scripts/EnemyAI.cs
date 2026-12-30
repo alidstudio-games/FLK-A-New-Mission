@@ -90,14 +90,24 @@ public class EnemyAI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!CheckPlayerNotNull())
+        if (gameManager == null)
+        {
+            return;
+        }
+
+        if (gameManager.isPaused)
+        {
+            return;
+        }
+
+        if (gameManager.isGameOver)
         {
             agent.isStopped = true;
             UpdateRunningAnimation();
             return;
         }
 
-        if (gameManager != null && gameManager.isGameOver)
+        if (!CheckPlayerNotNull())
         {
             agent.isStopped = true;
             UpdateRunningAnimation();
