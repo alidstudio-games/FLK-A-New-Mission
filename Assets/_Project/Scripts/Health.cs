@@ -29,8 +29,6 @@ public class Health : MonoBehaviour, IDamageable
         else 
             currentHealth -= damageAmount;
 
-        Debug.Log($"Damage taken: {damageAmount}. Current health: {currentHealth}");
-
         OnHealthChanged?.Invoke(currentHealth);
 
         CheckObjectLifePoint();

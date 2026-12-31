@@ -18,6 +18,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float detectionRange = 20f;
     [SerializeField] private float attackRange = 8f;
     [SerializeField] private float rotationSpeed = 90f;
+
     private float distanceToPlayer;
 
     [SerializeField] private Weapon currentWeapon;
@@ -26,18 +27,20 @@ public class EnemyAI : MonoBehaviour
     private GameManager gameManager;
     private Animator animator;
 
-    private static readonly int IsRunningParameter = Animator.StringToHash("IsRunning");
-    private static readonly int ShootParameter = Animator.StringToHash("Shoot");
+    private static readonly int IsRunningParameter =
+        Animator.StringToHash("IsRunning");
+
+    private static readonly int ShootParameter =
+        Animator.StringToHash("Shoot");
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         player = GameObject.FindGameObjectWithTag("Player")?.transform;
         gameManager = GameObject.Find("Game Manager")?.GetComponent<GameManager>();
-
         animator = GetComponentInChildren<Animator>();
 
-        agent.updateRotation = false; // Disable automatic rotation by NavMeshAgent
+        agent.updateRotation = false;
     }
 
     private void OnEnable()
@@ -83,19 +86,15 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-        bool isRunning = !agent.isStopped && agent.velocity.sqrMagnitude > 0.04f;
+        bool isRunning = !agent.isStopped &&
+                         agent.velocity.sqrMagnitude > 0.04f;
+
         animator.SetBool(IsRunningParameter, isRunning);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if (gameManager == null)
-        {
-            return;
-        }
-
-        if (gameManager.isPaused)
+        if (gameManager == null || gameManager.isPaused)
         {
             return;
         }
@@ -123,7 +122,8 @@ public class EnemyAI : MonoBehaviour
 
     private void ManageEnemyAIMovement()
     {
-        if (distanceToPlayer <= detectionRange && distanceToPlayer > attackRange)
+        if (distanceToPlayer <= detectionRange &&
+            distanceToPlayer > attackRange)
         {
             agent.SetDestination(player.position);
             agent.isStopped = false;
@@ -132,7 +132,7 @@ public class EnemyAI : MonoBehaviour
         {
             agent.isStopped = true;
 
-            if (currentWeapon != null && angleToPlayer <= 10 && gameManager != null && !gameManager.isGameOver)
+            if (currentWeapon != null && angleToPlayer <= 10f)
             {
                 currentWeapon.Shoot(player.position + Vector3.up);
             }
@@ -145,44 +145,38 @@ public class EnemyAI : MonoBehaviour
 
     private void ManageEnemyAIRotation()
     {
-        if(distanceToPlayer > detectionRange) return;
+        if (distanceToPlayer > detectionRange)
+        {
+            return;
+        }
 
         Vector3 direction = player.position - transform.position;
-
         direction.y = 0f;
 
         angleToPlayer = Vector3.Angle(transform.forward, direction);
 
-        if (direction.sqrMagnitude < 0.001f) return;
+        if (direction.sqrMagnitude < 0.001f)
+        {
+            return;
+        }
 
         direction.Normalize();
 
         Quaternion playerRotation = Quaternion.LookRotation(direction);
-        float degreesDelta = rotationSpeed * Time.deltaTime; // Adjust rotation speed as needed
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, playerRotation, degreesDelta);
+        float degreesDelta = rotationSpeed * Time.deltaTime;
+
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation,
+            playerRotation,
+            degreesDelta
+        );
     }
 
     private bool CheckPlayerNotNull()
     {
-        if (player == null)
+        if (player == null || !player.gameObject.activeInHierarchy)
         {
-            if (gameManager != null)
-            {
-                gameManager.isGameOver = true;
-            }
-
-            return false;
-        }
-
-        bool playerIsActive = player.gameObject.activeInHierarchy;
-
-        if (!playerIsActive)
-        {
-            if (gameManager != null)
-            {
-                gameManager.isGameOver = true;
-            }
-
+            gameManager.isGameOver = true;
             return false;
         }
 

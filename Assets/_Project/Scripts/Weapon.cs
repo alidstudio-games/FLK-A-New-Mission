@@ -12,6 +12,9 @@ public class Weapon : MonoBehaviour
     [SerializeField] private TeamType teamType;
     [SerializeField] private float damage;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip shotSound;
+
     public void Shoot()
     {
         if (firePoint != null)
@@ -36,6 +39,12 @@ public class Weapon : MonoBehaviour
         nextFireTime = Time.time + fireRate;
         Quaternion bulletRotation = Quaternion.LookRotation(shotDirection);
         BulletPool.Instance.GetBullet(firePoint.position, bulletRotation, teamType, damage);
+
+        if (audioSource != null && shotSound != null)
+        {
+            audioSource.PlayOneShot(shotSound);
+        }
+
         BulletFired?.Invoke();
     }
 }

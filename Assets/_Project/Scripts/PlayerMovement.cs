@@ -22,21 +22,18 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float rotationSpeed = 50f;
     [SerializeField] private float jumpSpeed = 8f;
     [SerializeField] private float acceleration = 20f;
+    [SerializeField] private float gravityMultiplier = 2f;
 
     private Vector3 currentPlanarVelocity;
     private float verticalVelocity;
 
-    [SerializeField] private float gravityMultiplier = 2f;
-
     private Animator animator;
-    private bool subscribedToShootEvent = false;
 
     private void Awake()
     {
         gameManager = GameObject.Find("Game Manager")?.GetComponent<GameManager>();
         controller = GetComponent<CharacterController>();
         inputActions = new InputSystem_Actions();
-
         animator = GetComponentInChildren<Animator>();
     }
 
@@ -62,22 +59,15 @@ public class PlayerMovement : MonoBehaviour
             inputActionsEnabled = true;
         }
 
-        if (currentWeapon != null && !subscribedToShootEvent)
+        if (currentWeapon != null)
         {
-            subscribedToShootEvent = true;
-
             currentWeapon.BulletFired += PlayShootAnimation;
         }
     }
 
     private void Update()
     {
-        if (gameManager == null)
-        {
-            return;
-        }
-
-        if (gameManager.isPaused)
+        if (gameManager == null || gameManager.isPaused)
         {
             return;
         }
@@ -86,14 +76,11 @@ public class PlayerMovement : MonoBehaviour
         {
             if (inputActionsEnabled)
             {
-                inputActionsEnabled = false;
-
                 DisableInputActions();
             }
 
             currentPlanarVelocity = Vector3.zero;
             verticalVelocity = 0f;
-
             return;
         }
 
@@ -105,10 +92,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDisable()
     {
-        if (currentWeapon != null && subscribedToShootEvent)
+        if (currentWeapon != null)
         {
-            subscribedToShootEvent = false;
-
             currentWeapon.BulletFired -= PlayShootAnimation;
         }
 
@@ -120,38 +105,44 @@ public class PlayerMovement : MonoBehaviour
 
     private void DisableInputActions()
     {
-        if (inputActions != null)
+        if (inputActions == null || !inputActionsEnabled)
         {
-            if (!CheckInputActionsNull())
-            {
-                return;
-            }
-
-            moveAction.Disable();
-            aimPositionAction.Disable();
-            jumpAction.Disable();
-            fireAction.Disable();
-
-            inputActionsEnabled = false;
+            return;
         }
+
+        if (!CheckInputActionsNull())
+        {
+            return;
+        }
+
+        moveAction.Disable();
+        aimPositionAction.Disable();
+        jumpAction.Disable();
+        fireAction.Disable();
+
+        inputActionsEnabled = false;
     }
 
     private bool CheckInputActionsNull()
     {
-        if (moveAction == null || aimPositionAction == null || jumpAction == null || fireAction == null)
+        if (moveAction == null ||
+            aimPositionAction == null ||
+            jumpAction == null ||
+            fireAction == null)
         {
-            Debug.LogError("One or more input actions are not assigned in the InputSystem_Actions.");
+            Debug.LogError(
+                "One or more input actions are not assigned in the InputSystem_Actions."
+            );
+
             return false;
         }
-        else
-        {
-            return true;
-        }
+
+        return true;
     }
 
     private void OnDestroy()
     {
-        inputActions.Dispose();
+        inputActions?.Dispose();
     }
 
     private void ManagePlayerMovement()
@@ -161,30 +152,33 @@ public class PlayerMovement : MonoBehaviour
             verticalVelocity = -2f;
         }
 
-        verticalVelocity += Physics.gravity.y * gravityMultiplier * Time.deltaTime;
+        verticalVelocity += Physics.gravity.y *
+                            gravityMultiplier *
+                            Time.deltaTime;
 
-        Vector2 input = moveAction.ReadValue<Vector2>();
-        input = Vector2.ClampMagnitude(input, 1f);
+        Vector2 input = Vector2.ClampMagnitude(
+            moveAction.ReadValue<Vector2>(),
+            1f
+        );
 
-        float horizontalInput = input.x;
-        float verticalInput = input.y;
-
-        Vector3 direction = new Vector3(horizontalInput, 0f, verticalInput);
+        Vector3 direction = new Vector3(input.x, 0f, input.y);
         Vector3 targetVelocity = direction * movingSpeed;
 
-        currentPlanarVelocity = Vector3.MoveTowards(currentPlanarVelocity, targetVelocity, acceleration * Time.deltaTime);
-        Vector3 velocity = currentPlanarVelocity + Vector3.up * verticalVelocity;
+        currentPlanarVelocity = Vector3.MoveTowards(
+            currentPlanarVelocity,
+            targetVelocity,
+            acceleration * Time.deltaTime
+        );
+
+        Vector3 velocity = currentPlanarVelocity +
+                           Vector3.up * verticalVelocity;
 
         if (animator != null)
         {
-            if (input.sqrMagnitude > 0.015f || currentPlanarVelocity.sqrMagnitude > 0.015f)
-            {
-                animator.SetBool("IsRunning", true);
-            }
-            else
-            {
-                animator.SetBool("IsRunning", false);
-            }
+            bool isRunning = input.sqrMagnitude > 0.015f ||
+                             currentPlanarVelocity.sqrMagnitude > 0.015f;
+
+            animator.SetBool("IsRunning", isRunning);
         }
 
         controller.Move(velocity * Time.deltaTime);
@@ -203,9 +197,13 @@ public class PlayerMovement : MonoBehaviour
             if (direction.sqrMagnitude > 0.001f)
             {
                 Quaternion targetRotation = Quaternion.LookRotation(direction);
-
                 float degreesDelta = rotationSpeed * Time.deltaTime;
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, degreesDelta);
+
+                transform.rotation = Quaternion.RotateTowards(
+                    transform.rotation,
+                    targetRotation,
+                    degreesDelta
+                );
             }
         }
     }
@@ -220,12 +218,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void ManageFireInput()
     {
-        if (currentWeapon == null)
-        {
-            return;
-        }
-
-        if (fireAction.IsPressed())
+        if (currentWeapon != null && fireAction.IsPressed())
         {
             currentWeapon.Shoot();
         }

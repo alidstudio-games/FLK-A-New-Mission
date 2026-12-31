@@ -6,6 +6,11 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] private GameObject commandsPanel;
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject victoryPanel;
+
+    [SerializeField] private GameObject levelUpPanel;
+    [SerializeField] private TextMeshProUGUI levelUpLevelTxt;
+    [SerializeField] private EnemySpawner enemySpawner;
 
     [SerializeField] private TextMeshProUGUI defeatedEnemiesTxt;
     [SerializeField] private TextMeshProUGUI spawnedEnemiesTxt;
@@ -30,6 +35,8 @@ public class GameManager : MonoBehaviour
     {
         commandsPanel.SetActive(false);
         gameOverPanel.SetActive(false);
+        levelUpPanel.SetActive(false);
+        victoryPanel.SetActive(false);
 
         if (playerHealth != null)
         {
@@ -80,36 +87,84 @@ public class GameManager : MonoBehaviour
     }
     public void OpenCommandsPanel()
     {
+        PlayUIButtonSound();
+
         isPaused = true;
         Time.timeScale = 0;
-
         commandsPanel.SetActive(true);
     }
 
     public void ContinueButton()
     {
+        PlayUIButtonSound();
+
         isPaused = false;
         Time.timeScale = 1;
-
         commandsPanel.SetActive(false);
     }
 
     public void PassToMainMenu()
     {
-        Time.timeScale = 1;
+        PlayUIButtonSound();
 
+        Time.timeScale = 1;
         SceneManager.LoadScene("MainMenuScene");
     }
 
     public void TryAgain()
     {
-        EnemySpawner.PrepareRetry(currentLevel);
+        PlayUIButtonSound();
 
+        EnemySpawner.PrepareRetry(currentLevel);
         isPaused = false;
         isGameOver = false;
         Time.timeScale = 1f;
-
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void LevelUpContinueButton()
+    {
+        PlayUIButtonSound();
+
+        levelUpPanel.SetActive(false);
+        isPaused = false;
+        Time.timeScale = 1f;
+        enemySpawner.ContinueToNextLevel();
+    }
+
+    public void RestartFromLevelOne()
+    {
+        PlayUIButtonSound();
+
+        EnemySpawner.PrepareRetry(1);
+        isGameOver = false;
+        isPaused = false;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void ShowLevelUpPanel(int nextLevel)
+    {
+        levelUpLevelTxt.text = nextLevel.ToString();
+
+        isPaused = true;
+        Time.timeScale = 0f;
+
+        levelUpPanel.SetActive(true);
+    }
+
+    public void ShowVictoryPanel()
+    {
+        if (isGameOver)
+        {
+            return;
+        }
+
+        isGameOver = true;
+        isPaused = true;
+        Time.timeScale = 0f;
+
+        victoryPanel.SetActive(true);
     }
 
     public void HandlePlayerDeath()
@@ -132,5 +187,13 @@ public class GameManager : MonoBehaviour
         GOP_RemeaningEnemies_txt.text = remainingEnemies.ToString();
 
         gameOverPanel.SetActive(true);
+    }
+
+    private void PlayUIButtonSound()
+    {
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.PlayButtonSound();
+        }
     }
 }

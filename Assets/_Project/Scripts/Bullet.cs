@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Bullet : MonoBehaviour
@@ -7,16 +7,16 @@ public class Bullet : MonoBehaviour
     private Rigidbody rb;
 
     [SerializeField] private float speed = 50f;
-    [SerializeField] private float damage = 25f;
 
+    private float damage;
     private TeamType teamType;
 
-    void Awake()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
         rb.linearVelocity = transform.forward * speed;
         StartCoroutine(MakeBulletInactive());
@@ -30,30 +30,20 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"Hit: {other.gameObject.name}");
-
         TeamMember teamMember = other.GetComponentInParent<TeamMember>();
         IDamageable damageable = other.GetComponentInParent<IDamageable>();
-        bool teamMemberExists = teamMember != null;
-        bool damageableExists = damageable != null;
 
-        if (teamMemberExists && damageableExists)
+        if (teamMember != null && damageable != null)
         {
             if (teamMember.Team != teamType)
             {
                 damageable.TakeDamage(damage);
             }
-            else
-            {
-                Debug.Log($"Bullet hit a teammate: {other.gameObject.name}");
-            }
+            // Bir jamoa a'zosi o'qidan zarar olmaydi.
         }
-        else
+        else if (damageable != null)
         {
-            if (damageableExists)
-            {
-                damageable.TakeDamage(damage);
-            }
+            damageable.TakeDamage(damage);
         }
 
         Deactive();
@@ -62,11 +52,7 @@ public class Bullet : MonoBehaviour
     private IEnumerator MakeBulletInactive()
     {
         yield return new WaitForSeconds(4f);
-
-        if (gameObject != null)
-        {
-            Deactive();
-        }
+        Deactive();
     }
 
     private void Deactive()
@@ -76,7 +62,7 @@ public class Bullet : MonoBehaviour
 
     public void Initialize(TeamType team, float damage)
     {
-        this.teamType = team;
+        teamType = team;
         this.damage = damage;
     }
 }

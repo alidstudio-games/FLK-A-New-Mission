@@ -15,6 +15,7 @@ public class EnemySpawner : MonoBehaviour
     private const float MaxRotation = 360f;
     private const int MaxSpawnAttempts = 30;
     private const int IncreasingNumberOfEnemies = 2;
+    private const string CurrentLevelKey = "CurrentLevel";
 
     [SerializeField] private int spawnCount = 1;
     [SerializeField] private int maxEnemies = 40;
@@ -26,6 +27,7 @@ public class EnemySpawner : MonoBehaviour
 
     private bool allEnemiesDefeated;
     private bool hasReachedToMaxLevel;
+    private bool isWaitingForContinue;
 
     private static int pendingRetryLevel;
 
@@ -42,6 +44,7 @@ public class EnemySpawner : MonoBehaviour
         if (pendingRetryLevel > 0)
         {
             playerLV = pendingRetryLevel;
+
             spawnCount = Mathf.Min(
                 1 + (playerLV - 1) * IncreasingNumberOfEnemies,
                 maxEnemies
@@ -55,6 +58,7 @@ public class EnemySpawner : MonoBehaviour
     {
         allEnemiesDefeated = false;
         hasReachedToMaxLevel = false;
+        isWaitingForContinue = false;
 
         if (gameManager != null)
         {
@@ -90,10 +94,11 @@ public class EnemySpawner : MonoBehaviour
 
                 if (gameManager != null)
                 {
-                    gameManager.ManageDefeatedEnemiesCount(defeatedEnemiesCount);
+                    gameManager.ManageDefeatedEnemiesCount(
+                        defeatedEnemiesCount
+                    );
                 }
 
-                Debug.Log($"Mag‘lub bo‘lgan dushmanlar: {defeatedEnemiesCount}");
             }
         }
 
@@ -111,11 +116,44 @@ public class EnemySpawner : MonoBehaviour
         if (playerLV >= maxLevel)
         {
             hasReachedToMaxLevel = true;
-            Debug.Log("Barcha darajalar yakunlandi.");
+
+            if (gameManager != null)
+            {
+                gameManager.ShowVictoryPanel();
+            }
+            else
+            {
+                Debug.LogError("GameManager topilmadi.", this);
+            }
+
             return;
         }
 
+        if (isWaitingForContinue)
+        {
+            return;
+        }
+
+        if (gameManager == null)
+        {
+            Debug.LogError("GameManager topilmadi.", this);
+            return;
+        }
+
+        isWaitingForContinue = true;
+        gameManager.ShowLevelUpPanel(playerLV + 1);
+    }
+
+    public void ContinueToNextLevel()
+    {
+        if (!isWaitingForContinue)
+        {
+            return;
+        }
+
+        isWaitingForContinue = false;
         playerLV++;
+
         spawnCount = Mathf.Min(
             1 + (playerLV - 1) * IncreasingNumberOfEnemies,
             maxEnemies
@@ -124,7 +162,6 @@ public class EnemySpawner : MonoBehaviour
         defeatedEnemiesCount = 0;
         allEnemiesDefeated = false;
 
-        Debug.Log($"Keyingi daraja boshlanmoqda: {playerLV}");
         SpawnEnemy();
     }
 
@@ -141,6 +178,10 @@ public class EnemySpawner : MonoBehaviour
             Debug.LogError("Player havolasi Inspector’da belgilanmagan.", this);
             return;
         }
+
+        // Har bir yangi daraja boshlanganda uning raqamini saqlaydi.
+        PlayerPrefs.SetInt(CurrentLevelKey, playerLV);
+        PlayerPrefs.Save();
 
         int enemiesToSpawn = Mathf.Min(spawnCount, maxEnemies);
 
@@ -160,13 +201,16 @@ public class EnemySpawner : MonoBehaviour
             {
                 Debug.LogWarning(
                     $"Mos spawn nuqtasi topilmadi. Urinishlar soni: {MaxSpawnAttempts}.",
-                    this);
+                    this
+                );
+
                 break;
             }
 
             GameObject enemy = enemyPool.EnemyFromPool(
                 spawnPosition,
-                EnemyRotation());
+                EnemyRotation()
+            );
 
             if (enemy == null)
             {
@@ -178,7 +222,11 @@ public class EnemySpawner : MonoBehaviour
 
             if (death == null)
             {
-                Debug.LogError("Enemy obyektida EnemyDeath komponenti yo‘q.", enemy);
+                Debug.LogError(
+                    "Enemy obyektida EnemyDeath komponenti yo‘q.",
+                    enemy
+                );
+
                 continue;
             }
 
@@ -187,7 +235,9 @@ public class EnemySpawner : MonoBehaviour
 
             if (gameManager != null)
             {
-                gameManager.ManageSpawnedEnemiesCount(spawnedEnemiesThisWave);
+                gameManager.ManageSpawnedEnemiesCount(
+                    spawnedEnemiesThisWave
+                );
             }
         }
     }

@@ -24,7 +24,6 @@ public class EnemyDeath : MonoBehaviour
 
     private void HandleDeath()
     {
-        Debug.Log($"{gameObject.name} has died!");
         isDead = true;
         EnemyPool.Instance.ReturnEnemyToPool(gameObject);
     }

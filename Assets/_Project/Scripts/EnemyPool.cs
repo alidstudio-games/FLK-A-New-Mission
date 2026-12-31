@@ -7,8 +7,8 @@ public class EnemyPool : MonoBehaviour
 
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private int poolSize = 20;
+
     private Queue<GameObject> enemyPool;
-    private EnemyAI enemyAI;
 
     private void Awake()
     {
@@ -26,56 +26,59 @@ public class EnemyPool : MonoBehaviour
 
     private void CreateEnemyObjectsForPool()
     {
-        if (enemyPrefab != null)
+        if (enemyPrefab == null)
         {
-            for (int i = 0; i < poolSize; i++)
+            return;
+        }
+
+        for (int i = 0; i < poolSize; i++)
+        {
+            GameObject enemy = Instantiate(enemyPrefab);
+            enemy.SetActive(false);
+            enemy.transform.SetParent(transform);
+            enemyPool.Enqueue(enemy);
+
+            EnemyAI enemyAI = enemy.GetComponent<EnemyAI>();
+
+            if (enemyAI != null)
             {
-                GameObject enemy = Instantiate(enemyPrefab);
-                enemy.SetActive(false);
-                enemy.transform.SetParent(transform);
-                enemyPool.Enqueue(enemy);
-
-                enemyAI = enemy.GetComponent<EnemyAI>();
-
-                if (enemyAI != null)
-                {
-                    enemyAI.poolState = EnemyAI.EnemyPoolState.InPool;
-                }
+                enemyAI.poolState = EnemyAI.EnemyPoolState.InPool;
             }
         }
     }
 
     public GameObject EnemyFromPool(Vector3 position, Quaternion rotation)
     {
-        if (enemyPool.Count > 0)
+        if (enemyPool.Count == 0)
         {
-            GameObject enemy = enemyPool.Dequeue();
-            enemy.transform.SetPositionAndRotation(position, rotation);
-
-            enemyAI = enemy.GetComponent<EnemyAI>();
-            if (enemyAI != null)
-            {
-                enemyAI.poolState = EnemyAI.EnemyPoolState.InUse;
-            }
-
-            enemy.SetActive(true);
-
-            return enemy;
-        }
-        else
             return null;
+        }
+
+        GameObject enemy = enemyPool.Dequeue();
+        enemy.transform.SetPositionAndRotation(position, rotation);
+
+        EnemyAI enemyAI = enemy.GetComponent<EnemyAI>();
+
+        if (enemyAI != null)
+        {
+            enemyAI.poolState = EnemyAI.EnemyPoolState.InUse;
+        }
+
+        enemy.SetActive(true);
+        return enemy;
     }
 
     public void ReturnEnemyToPool(GameObject enemy)
     {
-        if(enemy != null)
+        if (enemy == null)
         {
-            enemyAI = enemy.GetComponent<EnemyAI>();
+            return;
         }
-        else
-            enemyAI = null;
 
-        if (enemyAI != null && enemy != null && enemyAI.poolState == EnemyAI.EnemyPoolState.InUse)
+        EnemyAI enemyAI = enemy.GetComponent<EnemyAI>();
+
+        if (enemyAI != null &&
+            enemyAI.poolState == EnemyAI.EnemyPoolState.InUse)
         {
             enemy.SetActive(false);
             enemyPool.Enqueue(enemy);
